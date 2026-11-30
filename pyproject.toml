@@ -13,6 +13,7 @@ dependencies = [
 # Dev-only. The engine itself never embeds (decision D3); the vertical supplies vectors.
 dev-embed = [
     "sentence-transformers>=3.0",
+    "torch>=2.4",
 ]
 
 [dependency-groups]
@@ -50,3 +51,13 @@ files = ["src", "dev"]
 [[tool.mypy.overrides]]
 module = ["sklearn.*"]
 ignore_missing_imports = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu132", marker = "sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
